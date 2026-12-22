@@ -1,0 +1,36 @@
+DIGITAL CONTROLLER - VALIDATION LOG
+===================================
+
+Logic under test:
+  output_y = NOT(reset) AND enable AND input_a AND input_b
+
+T01 - Normal input
+  Inputs: reset=0, enable=1, input_a=1, input_b=1 (source case T08)
+  Expected: 1
+  Observed: 1
+  Result: PASS
+
+T02 - Missing input
+  Inputs: reset=0, enable=1, input_a=1, input_b=missing (synthetic case MISSING-01)
+  Assumption: missing input is treated as 0 (fail-closed policy).
+  Expected: 0
+  Observed: 0
+  Result: PASS
+
+T03 - Constraint violation
+  Inputs: reset=0, enable=1, input_a=2, input_b=1 (synthetic case INVALID-01)
+  Constraint: each logic input must be binary (0 or 1).
+  Expected: REJECTED
+  Observed: REJECTED by validator
+  Result: PASS
+
+T04 - Reset asserted
+  Inputs: reset=1, enable=1, input_a=1, input_b=1 (source case T16)
+  Expected: 0
+  Observed: 0
+  Result: PASS
+
+Dataset cross-check:
+  Supplied records: 16
+  Matching expected outputs: 16/16
+  Mismatches: 0
